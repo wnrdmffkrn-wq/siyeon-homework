@@ -167,32 +167,48 @@
 
   .hero-title {
     font-family: var(--font-display);
-    font-size: 30px;
+    font-size: clamp(24px, 7.4vw, 30px);
     line-height: 1.1;
     margin: 0;
     letter-spacing: -0.01em;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
   }
 
-  .star-pill {
+  .hero-pills {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .star-pill,
+  .ticket-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: rgba(255, 255, 255, 0.22);
     border: 2px solid rgba(255, 255, 255, 0.45);
     border-radius: 999px;
-    padding: 8px 14px;
+    padding: 5px 12px;
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 17px;
     white-space: nowrap;
     backdrop-filter: blur(4px);
     flex-shrink: 0;
   }
 
-  .star-pill span.num {
+  .star-pill .num,
+  .ticket-pill .num {
     font-family: var(--font-mono);
     font-weight: 800;
-    font-size: 19px;
+    font-size: 17px;
+  }
+
+  .ticket-pill {
+    background: rgba(255, 183, 3, 0.95);
+    border-color: #FFE14D;
+    color: #3B2300;
   }
 
   .level-row {
@@ -950,23 +966,33 @@
     width: 100%;
     max-width: 560px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .nav-btn {
-    min-height: 50px;
+    min-height: 54px;
+    min-width: 0;
+    padding: 4px 2px;
     border: 2px solid transparent;
     border-radius: 16px;
     background: transparent;
     color: var(--ink-muted);
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: 13px;
+    line-height: 1.1;
     cursor: pointer;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 2px;
+    white-space: nowrap;
+  }
+
+  .nav-btn .nav-ico {
+    font-size: 19px;
+    line-height: 1;
   }
 
   .nav-btn.active {
@@ -1037,6 +1063,510 @@
     font-size: 18px;
     color: var(--ink-muted);
   }
+
+  /* ===== Game Tab ===== */
+  [hidden] { display: none !important; }
+
+  .toast {
+    max-width: calc(100vw - 28px);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .game-ticket-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--star-soft);
+    border: 2.5px solid var(--star);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+
+  .game-ticket-banner .gt-label {
+    font-family: var(--font-display);
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .game-ticket-banner .gt-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 2px 0 0;
+  }
+
+  .game-ticket-banner .gt-count {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--star-deep);
+    white-space: nowrap;
+  }
+
+  .game-locked {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 2.5px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .game-locked .lock-ico {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .game-card {
+    background: var(--surface);
+    border: 2.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .gc-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gc-emoji {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .gc-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .gc-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin: 0 0 2px;
+  }
+
+  .gc-desc {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .btn-game-start {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 15px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--primary-deep);
+    transition: transform 0.1s ease;
+  }
+
+  .btn-game-start:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--primary-deep);
+  }
+
+  .btn-game-start.locked {
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border: 2px solid var(--line);
+    box-shadow: none;
+  }
+
+  .stage-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .stage-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 2.5px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font-family: var(--font-body);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .stage-card:active { transform: translateY(2px); }
+  .stage-card.locked { opacity: 0.55; }
+  .stage-card .sc-emoji { font-size: 30px; flex-shrink: 0; }
+  .stage-card .sc-text { flex: 1; min-width: 0; }
+
+  .stage-card .sc-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 19px;
+  }
+
+  .stage-card .sc-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .stage-card .sc-ticket {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--star-deep);
+    background: var(--star-soft);
+    border: 2px solid var(--star);
+    border-radius: 999px;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .btn-game-back {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-game-back.armed {
+    background: var(--coral-soft);
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  .game-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .game-progress-pill {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--primary-deep);
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .game-progress-pill.bump { animation: bumpPop 0.3s ease; }
+
+  @keyframes bumpPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  .game-tip {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+
+  .game-hint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .btn-hint {
+    min-height: 44px;
+    padding: 0 13px;
+    border: 2px solid var(--star);
+    border-radius: 14px;
+    background: var(--star-soft);
+    color: var(--star-deep);
+    font-family: var(--font-display);
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-hint:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .diff-pictures {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 760px) {
+    .diff-pictures { grid-template-columns: 1fr 1fr; }
+  }
+
+  .diff-pic {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    background: #0B1530;
+    line-height: 0;
+  }
+
+  .diff-pic svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .diff-pic.shake { animation: shakeX 0.34s ease; }
+
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .hotspot { cursor: pointer; }
+
+  .fx-ring,
+  .fx-hint {
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .fx-ring {
+    fill: rgba(34, 197, 94, 0.14);
+    stroke: #22C55E;
+    stroke-width: 5;
+    animation: ringPop 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.9));
+  }
+
+  @keyframes ringPop {
+    0% { transform: scale(0.2); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .fx-hint {
+    fill: rgba(255, 183, 3, 0.14);
+    stroke: #FFB703;
+    stroke-width: 5;
+    stroke-dasharray: 8 6;
+    animation: hintPulse 0.9s ease-in-out infinite;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .game-win {
+    display: none;
+    margin-top: 12px;
+    background: var(--mint-soft);
+    border: 3px solid var(--mint);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .game-win.show {
+    display: block;
+    animation: popIn 0.35s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  .game-win h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--mint-deep);
+    margin: 0 0 4px;
+  }
+
+  .game-win .win-stars {
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--star-deep);
+    margin: 0 0 14px;
+  }
+
+  .btn-win-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-win-primary {
+    flex: 1 1 150px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 15px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--primary-deep);
+  }
+
+  .btn-win-primary.locked {
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border: 2px solid var(--line);
+    box-shadow: none;
+  }
+
+  .btn-win-ghost {
+    flex: 1 1 120px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--line);
+    border-radius: 15px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .mem-card {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    perspective: 600px;
+  }
+
+  .mem-card-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.35s ease;
+    transform-style: preserve-3d;
+  }
+
+  .mem-card.flipped .mem-card-inner,
+  .mem-card.matched .mem-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mem-face.back {
+    background: linear-gradient(135deg, var(--primary), #44A1FF);
+    border: 3px solid var(--primary-deep);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 24px;
+  }
+
+  .mem-face.front {
+    background: var(--surface);
+    border: 3px solid var(--line);
+    transform: rotateY(180deg);
+    font-size: 34px;
+  }
+
+  .mem-card.matched .mem-face.front {
+    background: var(--mint-soft);
+    border-color: var(--mint);
+  }
+
+  .mem-card.matched { animation: matchPulse 0.4s ease; }
+
+  @keyframes matchPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
 </style>
 </head>
 <body>
@@ -1051,9 +1581,15 @@
         <p class="hero-date" id="todayLabel">오늘의 미션</p>
         <h1 class="hero-title">시연이 숙제 퀘스트</h1>
       </div>
-      <div class="star-pill" aria-label="모은 별">
-        <span>⭐</span>
-        <span class="num" id="starBalance">0</span>
+      <div class="hero-pills">
+        <div class="star-pill" aria-label="모은 별">
+          <span>⭐</span>
+          <span class="num" id="starBalance">0</span>
+        </div>
+        <div class="ticket-pill" aria-label="게임 티켓">
+          <span>🎟️</span>
+          <span class="num" id="ticketBalance">0</span>
+        </div>
       </div>
     </div>
 
@@ -1188,14 +1724,118 @@
       </ul>
     </div>
   </section>
+
+  <!-- 탭 4: 보상 게임 -->
+  <section class="view" id="view-game">
+    <!-- 게임 메뉴 -->
+    <div id="gameMenu">
+      <div class="section-head">
+        <h2>🎮 보상 게임</h2>
+        <span class="count-chip" id="gameTicketChip">🎟️ 0</span>
+      </div>
+      <div class="game-ticket-banner">
+        <div>
+          <p class="gt-label">🎟️ 게임 티켓</p>
+          <p class="gt-sub">숙제 1개를 완료하면 티켓 1장이 열려요! (하루 미션 1개당 1장)</p>
+        </div>
+        <div class="gt-count"><span id="gameTicketCount">0</span>장</div>
+      </div>
+      <div class="game-locked" id="gameLockedBox">
+        <span class="lock-ico">🔒</span>
+        <span>숙제 1개를 완료하면 게임 티켓 1장이 열려요!</span>
+      </div>
+
+      <div class="game-card">
+        <div class="gc-top">
+          <div class="gc-emoji">🔍</div>
+          <div class="gc-body">
+            <p class="gc-title">틀린그림 찾기</p>
+            <p class="gc-desc">그림 2장에서 다른 곳 5군데를 찾아요! · 스테이지 3개</p>
+          </div>
+        </div>
+        <button type="button" class="btn-game-start" id="openDiffBtn">스테이지 고르기 (🎟️ 1장)</button>
+      </div>
+
+      <div class="game-card">
+        <div class="gc-top">
+          <div class="gc-emoji">🃏</div>
+          <div class="gc-body">
+            <p class="gc-title">같은그림 짝맞추기</p>
+            <p class="gc-desc">카드 12장을 뒤집어 같은 그림 6쌍을 맞춰요!</p>
+          </div>
+        </div>
+        <button type="button" class="btn-game-start" id="startMemoryBtn">시작하기 (🎟️ 1장)</button>
+      </div>
+      <p class="game-tip">게임을 끝까지 깨면 보너스 ⭐ +5까지! 신나는 마음으로 도전해 봐 😎</p>
+    </div>
+
+    <!-- 틀린그림 스테이지 고르기 -->
+    <div id="diffStageSelect" hidden>
+      <div class="game-top">
+        <button type="button" class="btn-game-back" id="diffStageBack">← 게임 목록</button>
+        <h2 class="game-title">🔍 틀린그림 찾기</h2>
+        <span class="game-progress-pill" id="stageTicketChip">🎟️ 0</span>
+      </div>
+      <p class="game-tip">스테이지를 고르면 티켓 1장을 쓰고 시작해요. 다른 곳 5군데를 찾으면 ⭐ +5!</p>
+      <div class="stage-list" id="stageList"></div>
+    </div>
+
+    <!-- 틀린그림 플레이 -->
+    <div id="diffPlay" hidden>
+      <div class="game-top">
+        <button type="button" class="btn-game-back" id="diffQuitBtn">← 그만하기</button>
+        <h2 class="game-title" id="diffStageTitle">🚀 우주 탐험</h2>
+        <span class="game-progress-pill" id="diffProgress">0/5</span>
+      </div>
+      <div class="game-hint-row">
+        <span>위아래 그림에서 다른 곳을 콕 눌러!</span>
+        <button type="button" class="btn-hint" id="diffHintBtn">💡 힌트 1</button>
+      </div>
+      <div class="diff-pictures">
+        <div class="diff-pic" id="diffPicA"></div>
+        <div class="diff-pic" id="diffPicB"></div>
+      </div>
+      <div class="game-win" id="diffWin">
+        <h3>🎉 모두 찾았어요!</h3>
+        <p class="win-stars">보너스 ⭐ +5 획득!</p>
+        <div class="btn-win-row">
+          <button type="button" class="btn-win-primary" id="diffAgainBtn">한 번 더 (🎟️ 1장)</button>
+          <button type="button" class="btn-win-ghost" id="diffDoneBtn">게임 목록으로</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 짝맞추기 플레이 -->
+    <div id="memoryPlay" hidden>
+      <div class="game-top">
+        <button type="button" class="btn-game-back" id="memQuitBtn">← 그만하기</button>
+        <h2 class="game-title">🃏 같은그림 짝맞추기</h2>
+        <span class="game-progress-pill" id="memProgress">0/6쌍</span>
+      </div>
+      <div class="game-hint-row">
+        <span id="memMoves">뒤집은 횟수: 0</span>
+        <span>같은 그림 6쌍을 찾아!</span>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="game-win" id="memWin">
+        <h3>🎉 짝을 다 맞췄어요!</h3>
+        <p class="win-stars" id="memWinText">보너스 ⭐ +5 획득!</p>
+        <div class="btn-win-row">
+          <button type="button" class="btn-win-primary" id="memAgainBtn">한 번 더 (🎟️ 1장)</button>
+          <button type="button" class="btn-win-ghost" id="memDoneBtn">게임 목록으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- 하단 탭바 -->
 <nav class="bottom-nav" aria-label="메뉴">
   <div class="nav-inner">
-    <button type="button" class="nav-btn active" data-tab="quests">✅ 숙제</button>
-    <button type="button" class="nav-btn" data-tab="timer">⏱️ 타이머</button>
-    <button type="button" class="nav-btn" data-tab="rewards">🎁 보상</button>
+    <button type="button" class="nav-btn active" data-tab="quests"><span class="nav-ico">✅</span><span>숙제</span></button>
+    <button type="button" class="nav-btn" data-tab="timer"><span class="nav-ico">⏱️</span><span>타이머</span></button>
+    <button type="button" class="nav-btn" data-tab="rewards"><span class="nav-ico">🎁</span><span>보상</span></button>
+    <button type="button" class="nav-btn" data-tab="game"><span class="nav-ico">🎮</span><span>게임</span></button>
   </div>
 </nav>
 
@@ -1314,6 +1954,30 @@
     return lsGet(`siyeon_clear_${dateStr}`, '0') === '1';
   }
 
+  // === Game Tickets ===
+  const TICKET_LOCK_MSG = '숙제 1개를 완료하면 게임 티켓 1장이 열려요!';
+  function getTicketsEarned() {
+    return Math.max(0, parseInt(lsGet('siyeon_tickets_earned', '0'), 10) || 0);
+  }
+  function getTicketsSpent() {
+    return Math.max(0, parseInt(lsGet('siyeon_tickets_spent', '0'), 10) || 0);
+  }
+  function getTicketBalance() {
+    return Math.max(0, getTicketsEarned() - getTicketsSpent());
+  }
+  function grantTicketOnce(missionId, dateStr = todayKey) {
+    const key = `siyeon_ticket_granted_${dateStr}_${missionId}`;
+    if (lsGet(key, '0') === '1') return false;
+    lsSet(key, '1');
+    lsSet('siyeon_tickets_earned', getTicketsEarned() + 1);
+    return true;
+  }
+  function consumeTicket() {
+    if (getTicketBalance() < 1) return false;
+    lsSet('siyeon_tickets_spent', getTicketsSpent() + 1);
+    return true;
+  }
+
   // === UI Helpers ===
   let toastTimer = null;
   function showToast(msg) {
@@ -1405,6 +2069,8 @@
 
     const allClear = missions.length > 0 && doneCount === missions.length;
     document.getElementById('clearBanner').classList.toggle('show', allClear);
+
+    refreshTicketDisplays();
   }
 
   function renderQuests() {
@@ -1452,11 +2118,12 @@
         setDone(m.id, nowDone);
         if (nowDone) {
           addStars(m.stars);
+          const gotTicket = grantTicketOnce(m.id);
           playBeep();
-          showToast(`와! ⭐ +${m.stars} 받았어요!`);
+          showToast(gotTicket ? `와! ⭐ +${m.stars}, 🎟️ 티켓 +1!` : `와! ⭐ +${m.stars} 받았어요!`);
         } else {
           addStars(-m.stars);
-          showToast('체크를 취소했어요.');
+          showToast('체크를 취소했어요. 게임 티켓은 그대로예요!');
         }
 
         const updatedList = getMissions();
@@ -1673,12 +2340,629 @@
     updateTimerUI();
   });
 
+  // ============================================================
+  // ===== 보상 미니게임: 틀린그림 찾기 + 같은그림 짝맞추기 =====
+  // ============================================================
+  function tone(freq, start, dur, type, vol) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.14, ctx.currentTime + start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + dur + 0.03);
+    } catch {}
+  }
+  function playDing() {
+    tone(880, 0, 0.16, 'triangle', 0.16);
+    tone(1320, 0.08, 0.22, 'triangle', 0.13);
+  }
+  function playWinJingle() {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.26, 'triangle', 0.15));
+  }
+  function playSoftNo() {
+    tone(240, 0, 0.12, 'sine', 0.07);
+  }
+
+  function refreshTicketDisplays() {
+    const n = getTicketBalance();
+    const tb = document.getElementById('ticketBalance');
+    if (tb) tb.textContent = n;
+    const chip = document.getElementById('gameTicketChip');
+    if (chip) chip.textContent = `🎟️ ${n}`;
+    const cnt = document.getElementById('gameTicketCount');
+    if (cnt) cnt.textContent = n;
+    const sc = document.getElementById('stageTicketChip');
+    if (sc) sc.textContent = `🎟️ ${n}`;
+    const lock = document.getElementById('gameLockedBox');
+    if (lock) lock.style.display = n < 1 ? 'flex' : 'none';
+    ['openDiffBtn', 'startMemoryBtn', 'diffAgainBtn', 'memAgainBtn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('locked', n < 1);
+    });
+    document.querySelectorAll('.stage-card').forEach((c) => c.classList.toggle('locked', n < 1));
+  }
+
+  const GAME_SCREENS = ['gameMenu', 'diffStageSelect', 'diffPlay', 'memoryPlay'];
+  function showGameScreen(name) {
+    GAME_SCREENS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = id !== name;
+    });
+  }
+  function openGameMenu() {
+    showGameScreen('gameMenu');
+    refreshTicketDisplays();
+  }
+
+  // ---------- Stage 1: 우주 탐험 ----------
+  function sceneSpace(variant, uid) {
+    const ringColor = variant === 'A' ? '#FFD166' : '#B388FF';
+    const windowColor = variant === 'A' ? '#4FC3F7' : '#FF5A5F';
+    const visorColor = variant === 'A' ? '#0EA5E9' : '#FF9F1C';
+    const comet = variant === 'A' ? `
+      <path d="M280 38 L314 22 L304 36 L316 38 L282 48 Z" fill="#FFE066" opacity="0.85"/>
+      <circle cx="272" cy="42" r="8" fill="#FFF7CC"/>
+      <circle cx="270" cy="39" r="2.5" fill="#FFFFFF" opacity="0.9"/>` : '';
+    const alien = variant === 'A' ? `
+      <line x1="270" y1="157" x2="270" y2="150" stroke="#34D399" stroke-width="2.5"/>
+      <circle cx="270" cy="149" r="3" fill="#FFD166"/>
+      <ellipse cx="270" cy="168" rx="13" ry="11" fill="#6EE7B7" stroke="#10B981" stroke-width="2"/>
+      <circle cx="265" cy="166" r="2.6" fill="#0B1530"/>
+      <circle cx="275" cy="166" r="2.6" fill="#0B1530"/>
+      <path d="M262 180 Q270 190 278 180 Z" fill="#34D399"/>` : '';
+    return `
+      <defs>
+        <linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0B1430"/>
+          <stop offset="1" stop-color="#24326E"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#${uid}-sky)"/>
+      <circle cx="24" cy="24" r="2" fill="#FFFFFF" opacity="0.85"/>
+      <circle cx="140" cy="16" r="1.6" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="178" cy="40" r="2" fill="#FFE066" opacity="0.9"/>
+      <circle cx="250" cy="102" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="30" cy="132" r="1.6" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="92" cy="116" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="300" cy="140" r="2" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="44" cy="204" r="1.6" fill="#FFFFFF" opacity="0.6"/>
+      <circle cx="168" cy="206" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="312" cy="206" r="1.6" fill="#FFFFFF" opacity="0.6"/>
+      <circle cx="62" cy="72" r="30" fill="#FF9F4D"/>
+      <ellipse cx="52" cy="62" rx="9" ry="6" fill="#E0721F" opacity="0.55"/>
+      <ellipse cx="74" cy="84" rx="7" ry="5" fill="#E0721F" opacity="0.55"/>
+      <ellipse cx="62" cy="72" rx="52" ry="14" fill="none" stroke="${ringColor}" stroke-width="6" transform="rotate(-20 62 72)"/>
+      <path d="M205 128 C196 142 198 152 205 162 C212 152 214 142 205 128 Z" fill="#FFB703"/>
+      <path d="M205 138 C201 146 202 152 205 158 C208 152 209 146 205 138 Z" fill="#FF5A5F"/>
+      <path d="M190 106 L175 127 L192 120 Z" fill="#FF5A5F"/>
+      <path d="M220 106 L235 127 L218 120 Z" fill="#FF5A5F"/>
+      <path d="M205 52 C218 70 222 96 218 122 L192 122 C188 96 192 70 205 52 Z" fill="#F4F7FF" stroke="#B9C6E0" stroke-width="2"/>
+      <path d="M205 52 C211 60 215 69 217 78 L193 78 C195 69 199 60 205 52 Z" fill="#FF5A5F"/>
+      <rect x="191" y="112" width="28" height="8" rx="2" fill="#B9C6E0"/>
+      <circle cx="205" cy="94" r="10" fill="${windowColor}" stroke="#B9C6E0" stroke-width="3"/>
+      <circle cx="202" cy="91" r="3" fill="#FFFFFF" opacity="0.55"/>
+      <rect x="96" y="162" width="12" height="18" rx="4" fill="#B9C6E0"/>
+      <rect x="104" y="160" width="26" height="24" rx="10" fill="#F4F7FF" stroke="#B9C6E0" stroke-width="2"/>
+      <rect x="94" y="166" width="12" height="7" rx="3.5" fill="#F4F7FF" stroke="#B9C6E0" stroke-width="1.5"/>
+      <rect x="129" y="166" width="12" height="7" rx="3.5" fill="#F4F7FF" stroke="#B9C6E0" stroke-width="1.5"/>
+      <rect x="108" y="182" width="8" height="9" rx="3" fill="#B9C6E0"/>
+      <rect x="119" y="182" width="8" height="9" rx="3" fill="#B9C6E0"/>
+      <circle cx="117" cy="147" r="17" fill="#F4F7FF" stroke="#B9C6E0" stroke-width="2"/>
+      <circle cx="117" cy="149" r="10" fill="${visorColor}"/>
+      <circle cx="113" cy="145" r="3" fill="#FFFFFF" opacity="0.55"/>
+      ${comet}
+      ${alien}`;
+  }
+
+  // ---------- Stage 2: 공룡 공원 ----------
+  function sceneDino(variant, uid) {
+    const raysColor = variant === 'A' ? '#FF8A2B' : '#7C5CFC';
+    const spotsColor = variant === 'A' ? '#FFD166' : '#FF5A5F';
+    const topSmoke = variant === 'A' ? `<circle cx="98" cy="22" r="11" fill="#E6E9EF" opacity="0.95"/>` : '';
+    const rightCoconut = variant === 'A' ? `<circle cx="291" cy="131" r="5.5" fill="#7A4A1E"/>` : '';
+    const crack = variant === 'A' ? `<path d="M27 178 L33 185 L29 190 L36 197" fill="none" stroke="#8D6E63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+    let rays = '';
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const x1 = 284 + Math.cos(a) * 20, y1 = 34 + Math.sin(a) * 20;
+      const x2 = 284 + Math.cos(a) * 28, y2 = 34 + Math.sin(a) * 28;
+      rays += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${raysColor}" stroke-width="4.5" stroke-linecap="round"/>`;
+    }
+    return `
+      <defs>
+        <linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9ED8FF"/>
+          <stop offset="1" stop-color="#E9F9FF"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#${uid}-sky)"/>
+      <ellipse cx="34" cy="34" rx="26" ry="11" fill="#FFFFFF"/>
+      <ellipse cx="52" cy="27" rx="16" ry="9" fill="#FFFFFF"/>
+      <ellipse cx="220" cy="24" rx="18" ry="8" fill="#FFFFFF" opacity="0.9"/>
+      ${rays}
+      <circle cx="284" cy="34" r="15" fill="#FFD93D" stroke="#F5B700" stroke-width="2"/>
+      <circle cx="279" cy="31" r="2" fill="#8A5A00"/>
+      <circle cx="289" cy="31" r="2" fill="#8A5A00"/>
+      <path d="M279 39 Q284 43 289 39" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round"/>
+      <path d="M58 172 L104 84 L150 172 Z" fill="#8D6E63"/>
+      <path d="M94 104 L104 84 L114 104 L109 114 L99 114 Z" fill="#FF7043"/>
+      <path d="M104 92 L108 104 L100 104 Z" fill="#FFB703"/>
+      <circle cx="104" cy="66" r="8" fill="#E6E9EF" opacity="0.95"/>
+      <circle cx="119" cy="55" r="7" fill="#E6E9EF" opacity="0.95"/>
+      ${topSmoke}
+      <rect x="0" y="168" width="320" height="52" fill="#7ED957"/>
+      <path d="M0 190 Q50 172 100 188 T200 188 T320 184 L320 220 L0 220 Z" fill="#5DBF3A"/>
+      <rect x="172" y="158" width="13" height="24" rx="5" fill="#4CAF50"/>
+      <rect x="198" y="158" width="13" height="24" rx="5" fill="#4CAF50"/>
+      <path d="M158 138 Q130 132 122 112 Q140 122 162 126 Z" fill="#58C95B"/>
+      <ellipse cx="190" cy="144" rx="32" ry="22" fill="#58C95B"/>
+      <path d="M210 132 Q220 102 232 96 L244 104 Q228 118 226 148 Z" fill="#58C95B"/>
+      <ellipse cx="238" cy="94" rx="16" ry="11" fill="#58C95B"/>
+      <circle cx="244" cy="90" r="2.8" fill="#17301B"/>
+      <path d="M244 99 Q249 102 253 99" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="174" cy="134" r="6" fill="${spotsColor}"/>
+      <circle cx="192" cy="128" r="6" fill="${spotsColor}"/>
+      <circle cx="210" cy="136" r="6" fill="${spotsColor}"/>
+      <path d="M276 172 Q281 148 280 126 L288 126 Q289 148 286 172 Z" fill="#A1662F"/>
+      <path d="M284 132 Q258 116 250 124 Q266 128 284 138 Z" fill="#2FA84F"/>
+      <path d="M284 130 Q314 106 318 124 Q300 126 284 136 Z" fill="#2FA84F"/>
+      <path d="M284 126 Q268 98 258 104 Q270 114 284 130 Z" fill="#3FBF60"/>
+      <path d="M284 126 Q302 98 312 104 Q300 114 284 130 Z" fill="#3FBF60"/>
+      <circle cx="279" cy="131" r="5.5" fill="#7A4A1E"/>
+      ${rightCoconut}
+      <ellipse cx="34" cy="197" rx="24" ry="8" fill="#C98A3C"/>
+      <ellipse cx="34" cy="184" rx="12" ry="15" fill="#FFF7E6" stroke="#E0CBA8" stroke-width="2"/>
+      ${crack}`;
+  }
+
+  // ---------- Stage 3: 보물 바다 ----------
+  function scenePirate(variant, uid) {
+    const stripeColor = variant === 'A' ? '#FF5A5F' : '#2278FF';
+    const fishColor = variant === 'A' ? '#FF8A2B' : '#A855F7';
+    const palmTree = variant === 'A' ? `
+      <path d="M284 162 Q288 138 286 114 L294 114 Q296 138 292 162 Z" fill="#A1662F"/>
+      <path d="M290 114 Q262 92 252 104 Q272 108 290 120 Z" fill="#2FA84F"/>
+      <path d="M290 114 Q318 92 318 112 Q302 112 290 120 Z" fill="#2FA84F"/>
+      <path d="M290 112 Q274 84 264 90 Q276 102 290 116 Z" fill="#3FBF60"/>
+      <path d="M290 112 Q306 84 314 92 Q302 102 290 116 Z" fill="#3FBF60"/>` : '';
+    const coin = variant === 'A' ? `
+      <circle cx="227" cy="130" r="7" fill="#FFD166" stroke="#C98500" stroke-width="2"/>
+      <circle cx="227" cy="130" r="2.5" fill="#FFF3B0"/>` : '';
+    const gull2 = variant === 'A' ? `
+      <path d="M88 42 Q95 32 102 42 Q109 32 116 42" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>` : '';
+    return `
+      <defs>
+        <linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8FD3FF"/>
+          <stop offset="1" stop-color="#DFF4FF"/>
+        </linearGradient>
+        <linearGradient id="${uid}-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3B8BFF"/>
+          <stop offset="1" stop-color="#1B5FD0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#${uid}-sky)"/>
+      <ellipse cx="46" cy="34" rx="24" ry="9" fill="#FFFFFF"/>
+      <ellipse cx="62" cy="28" rx="14" ry="7" fill="#FFFFFF"/>
+      <ellipse cx="206" cy="28" rx="20" ry="8" fill="#FFFFFF" opacity="0.95"/>
+      <circle cx="172" cy="26" r="11" fill="#FFD93D" opacity="0.95"/>
+      <path d="M32 58 Q39 48 46 58 Q53 48 60 58" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+      ${gull2}
+      <rect x="0" y="132" width="320" height="88" fill="url(#${uid}-sea)"/>
+      <path d="M0 150 Q16 144 32 150 T64 150 T96 150 T128 150 T160 150 T192 150 T224 150 T256 150 T288 150 T320 150" fill="none" stroke="#7FB8FF" stroke-width="4" opacity="0.7"/>
+      <path d="M0 188 Q16 182 32 188 T64 188 T96 188 T128 188 T160 188 T192 188 T224 188 T256 188 T288 188 T320 188" fill="none" stroke="#7FB8FF" stroke-width="4" opacity="0.5"/>
+      <path d="M40 176 L24 166 L24 186 Z" fill="${fishColor}"/>
+      <ellipse cx="52" cy="176" rx="16" ry="9" fill="${fishColor}"/>
+      <circle cx="58" cy="173" r="2.4" fill="#FFFFFF"/>
+      <circle cx="58.8" cy="173" r="1.2" fill="#132238"/>
+      <rect x="146" y="54" width="6" height="76" fill="#6B3E17"/>
+      <path d="M152 56 L176 63 L152 72 Z" fill="#FF5A5F"/>
+      <path d="M144 84 Q116 92 110 118 L144 118 Z" fill="#FFF7E6" stroke="#D9C7A6" stroke-width="2"/>
+      <path d="M152 72 Q188 78 196 118 L152 118 Z" fill="#FFF7E6" stroke="#D9C7A6" stroke-width="2"/>
+      <path d="M158 86 L184 104 L176 112 L152 92 Z" fill="${stripeColor}"/>
+      <path d="M90 130 L210 130 L192 160 L108 160 Z" fill="#9C5A2B"/>
+      <rect x="94" y="127" width="112" height="7" rx="3.5" fill="#C97B3C"/>
+      <circle cx="124" cy="145" r="4" fill="#FFD166"/>
+      <circle cx="176" cy="145" r="4" fill="#FFD166"/>
+      <path d="M100 162 Q120 168 140 162 T180 162 T220 162" fill="none" stroke="#BFE0FF" stroke-width="3" opacity="0.8"/>
+      <ellipse cx="262" cy="172" rx="58" ry="17" fill="#FFD166"/>
+      <ellipse cx="262" cy="166" rx="40" ry="11" fill="#7ED957"/>
+      <rect x="210" y="150" width="34" height="20" rx="4" fill="#8D5524"/>
+      <path d="M210 150 Q227 136 244 150 Z" fill="#A1662F"/>
+      <rect x="210" y="158" width="34" height="5" fill="#FFD166"/>
+      <rect x="224" y="153" width="6" height="8" rx="2" fill="#FFB703"/>
+      ${coin}
+      ${palmTree}`;
+  }
+
+  const DIFF_STAGES = [
+    {
+      id: 'space', emoji: '🚀', title: '우주 탐험', teaser: '행성 · 로켓 · 혜성',
+      scene: sceneSpace,
+      diffs: [
+        { id: 'd1', x: 62, y: 72, ring: 40, hits: [[62, 72, 32], [16, 84, 28], [108, 60, 28]] },
+        { id: 'd2', x: 205, y: 94, ring: 16, hits: [[205, 94, 30]] },
+        { id: 'd3', x: 272, y: 42, ring: 17, hits: [[272, 42, 30], [300, 34, 28]] },
+        { id: 'd4', x: 270, y: 168, ring: 18, hits: [[270, 166, 30]] },
+        { id: 'd5', x: 117, y: 149, ring: 18, hits: [[118, 152, 28]] }
+      ]
+    },
+    {
+      id: 'dino', emoji: '🦕', title: '공룡 공원', teaser: '화산 · 공룡 · 야자수',
+      scene: sceneDino,
+      diffs: [
+        { id: 'd1', x: 98, y: 22, ring: 15, hits: [[98, 22, 28]] },
+        { id: 'd2', x: 192, y: 129, ring: 36, hits: [[174, 134, 28], [192, 128, 28], [210, 136, 28]] },
+        { id: 'd3', x: 291, y: 131, ring: 11, hits: [[291, 131, 28]] },
+        { id: 'd4', x: 284, y: 34, ring: 30, hits: [[284, 34, 30]] },
+        { id: 'd5', x: 34, y: 184, ring: 20, hits: [[34, 184, 28]] }
+      ]
+    },
+    {
+      id: 'pirate', emoji: '🏴‍☠️', title: '보물 바다', teaser: '해적선 · 섬 · 물고기',
+      scene: scenePirate,
+      diffs: [
+        { id: 'd1', x: 168, y: 98, ring: 22, hits: [[168, 98, 30]] },
+        { id: 'd2', x: 288, y: 112, ring: 32, hits: [[288, 104, 30], [289, 138, 28]] },
+        { id: 'd3', x: 50, y: 176, ring: 18, hits: [[50, 176, 30]] },
+        { id: 'd4', x: 227, y: 130, ring: 10, hits: [[227, 130, 28]] },
+        { id: 'd5', x: 102, y: 42, ring: 17, hits: [[102, 42, 28]] }
+      ]
+    }
+  ];
+
+  // ---------- 틀린그림 찾기 ----------
+  const diffState = { stageIdx: -1, found: new Set(), hintUsed: false, cleared: false };
+  let hintTimer = null;
+
+  function buildDiffSvg(stage, variant) {
+    const uid = `${stage.id}-${variant}`;
+    const scene = stage.scene(variant, uid);
+    const fx = `<g class="fx"></g>`;
+    const hotspots = stage.diffs.map((d) =>
+      d.hits.map(([x, y, r]) =>
+        `<circle class="hotspot" data-diff="${d.id}" cx="${x}" cy="${y}" r="${r}" fill="transparent" pointer-events="all"/>`
+      ).join('')
+    ).join('');
+    return `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${stage.title} 그림 ${variant === 'A' ? '1' : '2'}">${scene}${fx}${hotspots}</svg>`;
+  }
+
+  function updateDiffProgress(bump) {
+    const pill = document.getElementById('diffProgress');
+    pill.textContent = `${diffState.found.size}/5`;
+    if (bump) {
+      pill.classList.remove('bump');
+      void pill.offsetWidth;
+      pill.classList.add('bump');
+    }
+  }
+
+  function startDiffRound(stageIdx) {
+    if (!consumeTicket()) {
+      showToast(TICKET_LOCK_MSG);
+      refreshTicketDisplays();
+      return;
+    }
+    const stage = DIFF_STAGES[stageIdx];
+    diffState.stageIdx = stageIdx;
+    diffState.found = new Set();
+    diffState.hintUsed = false;
+    diffState.cleared = false;
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+
+    document.getElementById('diffStageTitle').textContent = `${stage.emoji} ${stage.title}`;
+    document.getElementById('diffWin').classList.remove('show');
+    const hintBtn = document.getElementById('diffHintBtn');
+    hintBtn.disabled = false;
+    hintBtn.textContent = '💡 힌트 1';
+
+    const picA = document.getElementById('diffPicA');
+    const picB = document.getElementById('diffPicB');
+    picA.innerHTML = buildDiffSvg(stage, 'A');
+    picB.innerHTML = buildDiffSvg(stage, 'B');
+    updateDiffProgress(false);
+
+    showGameScreen('diffPlay');
+    refreshTicketDisplays();
+    showToast('🎟️ 티켓 1장 사용! 다른 곳 5군데를 찾아봐!');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function onDiffPictureClick(e) {
+    if (diffState.cleared || diffState.stageIdx < 0) return;
+    const pic = e.currentTarget;
+    let el = e.target;
+    let diffId = null;
+    while (el && el !== pic) {
+      if (el.getAttribute) {
+        const v = el.getAttribute('data-diff');
+        if (v) { diffId = v; break; }
+      }
+      el = el.parentNode;
+    }
+    if (!diffId) {
+      wrongDiffTap(pic);
+      return;
+    }
+    if (diffState.found.has(diffId)) return;
+    markDiffFound(diffId);
+  }
+
+  function wrongDiffTap(pic) {
+    pic.classList.remove('shake');
+    void pic.offsetWidth;
+    pic.classList.add('shake');
+    playSoftNo();
+    showToast('여기는 같아요! 다시 찾아봐요 👀');
+    setTimeout(() => pic.classList.remove('shake'), 400);
+  }
+
+  function addFxCircle(picId, cls, x, y, r) {
+    const g = document.querySelector(`#${picId} .fx`);
+    if (!g) return;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('class', cls);
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', r);
+    g.appendChild(c);
+  }
+
+  function markDiffFound(diffId) {
+    const stage = DIFF_STAGES[diffState.stageIdx];
+    const d = stage.diffs.find((it) => it.id === diffId);
+    if (!d) return;
+    diffState.found.add(diffId);
+    document.querySelectorAll('.fx-hint').forEach((el) => el.remove());
+    addFxCircle('diffPicA', 'fx-ring', d.x, d.y, d.ring);
+    addFxCircle('diffPicB', 'fx-ring', d.x, d.y, d.ring);
+    playDing();
+    updateDiffProgress(true);
+    if (diffState.found.size >= 5) clearDiffRound();
+  }
+
+  function clearDiffRound() {
+    if (diffState.cleared) return;
+    diffState.cleared = true;
+    addStars(5);
+    playWinJingle();
+    burstConfetti();
+    document.getElementById('diffWin').classList.add('show');
+    showToast('🎉 모두 찾았어요! 보너스 ⭐ +5!');
+    renderQuests();
+    renderRewards();
+    refreshTicketDisplays();
+    setTimeout(() => {
+      const win = document.getElementById('diffWin');
+      if (win && win.classList.contains('show')) win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  function useDiffHint() {
+    if (diffState.cleared || diffState.hintUsed || diffState.stageIdx < 0) return;
+    const stage = DIFF_STAGES[diffState.stageIdx];
+    const remaining = stage.diffs.filter((d) => !diffState.found.has(d.id));
+    if (remaining.length === 0) return;
+    diffState.hintUsed = true;
+    const d = remaining[Math.floor(Math.random() * remaining.length)];
+    document.querySelectorAll('.fx-hint').forEach((el) => el.remove());
+    addFxCircle('diffPicA', 'fx-hint', d.x, d.y, Math.max(d.ring + 4, 16));
+    addFxCircle('diffPicB', 'fx-hint', d.x, d.y, Math.max(d.ring + 4, 16));
+    const btn = document.getElementById('diffHintBtn');
+    btn.disabled = true;
+    btn.textContent = '💡 사용함';
+    showToast('반짝반짝! 이 근처를 찾아봐!');
+    hintTimer = setTimeout(() => {
+      document.querySelectorAll('.fx-hint').forEach((el) => el.remove());
+      hintTimer = null;
+    }, 5000);
+  }
+
+  // ---------- 같은그림 짝맞추기 ----------
+  const MEM_EMOJIS = ['🚀', '🦕', '⚽', '🎮', '🍕', '🐙'];
+  const memState = { deck: [], flipped: [], matched: new Set(), moves: 0, locked: false, cleared: false, round: 0 };
+
+  function shuffleList(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function startMemoryRound() {
+    if (!consumeTicket()) {
+      showToast(TICKET_LOCK_MSG);
+      refreshTicketDisplays();
+      return;
+    }
+    memState.round++;
+    memState.deck = shuffleList([...MEM_EMOJIS, ...MEM_EMOJIS]);
+    memState.flipped = [];
+    memState.matched = new Set();
+    memState.moves = 0;
+    memState.locked = false;
+    memState.cleared = false;
+    document.getElementById('memWin').classList.remove('show');
+    document.getElementById('memMoves').textContent = '뒤집은 횟수: 0';
+    document.getElementById('memProgress').textContent = '0/6쌍';
+    renderMemoryBoard();
+    showGameScreen('memoryPlay');
+    refreshTicketDisplays();
+    showToast('🎟️ 티켓 1장 사용! 같은 그림 6쌍을 찾아봐!');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderMemoryBoard() {
+    const grid = document.getElementById('memoryGrid');
+    grid.innerHTML = '';
+    memState.deck.forEach((emoji, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mem-card';
+      btn.dataset.i = String(i);
+      btn.setAttribute('aria-label', `카드 ${i + 1}`);
+      btn.innerHTML = `<span class="mem-card-inner"><span class="mem-face back">?</span><span class="mem-face front">${emoji}</span></span>`;
+      btn.addEventListener('click', () => onMemCardClick(i));
+      grid.appendChild(btn);
+    });
+  }
+
+  function memCardEl(i) {
+    return document.querySelector(`#memoryGrid .mem-card[data-i="${i}"]`);
+  }
+
+  function onMemCardClick(i) {
+    if (memState.locked || memState.cleared) return;
+    if (memState.matched.has(i) || memState.flipped.includes(i)) return;
+    const el = memCardEl(i);
+    if (!el) return;
+    el.classList.add('flipped');
+    memState.flipped.push(i);
+    if (memState.flipped.length === 1) {
+      tone(660, 0, 0.08, 'triangle', 0.1);
+      return;
+    }
+    memState.moves++;
+    document.getElementById('memMoves').textContent = `뒤집은 횟수: ${memState.moves}`;
+    const a = memState.flipped[0];
+    const b = memState.flipped[1];
+    if (memState.deck[a] === memState.deck[b]) {
+      memState.matched.add(a);
+      memState.matched.add(b);
+      memState.flipped = [];
+      const ca = memCardEl(a);
+      const cb = memCardEl(b);
+      if (ca) ca.classList.add('matched');
+      if (cb) cb.classList.add('matched');
+      playDing();
+      const pill = document.getElementById('memProgress');
+      pill.textContent = `${memState.matched.size / 2}/6쌍`;
+      pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+      if (memState.matched.size === 12) clearMemoryRound();
+    } else {
+      memState.locked = true;
+      const myRound = memState.round;
+      setTimeout(() => {
+        if (myRound !== memState.round) return;
+        const ca = memCardEl(a);
+        const cb = memCardEl(b);
+        if (ca) ca.classList.remove('flipped');
+        if (cb) cb.classList.remove('flipped');
+        memState.flipped = [];
+        memState.locked = false;
+      }, 800);
+    }
+  }
+
+  function clearMemoryRound() {
+    if (memState.cleared) return;
+    memState.cleared = true;
+    addStars(5);
+    playWinJingle();
+    burstConfetti();
+    document.getElementById('memWinText').textContent = `보너스 ⭐ +5 획득! (뒤집은 횟수 ${memState.moves}번)`;
+    document.getElementById('memWin').classList.add('show');
+    showToast('🎉 짝을 다 맞췄어요! 보너스 ⭐ +5!');
+    renderQuests();
+    renderRewards();
+    refreshTicketDisplays();
+    setTimeout(() => {
+      const win = document.getElementById('memWin');
+      if (win && win.classList.contains('show')) win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  // ---------- 게임 화면 공통 ----------
+  function armQuitButton(btn, canQuit, onQuit) {
+    let armed = false;
+    let t = null;
+    const base = btn.textContent;
+    function reset() {
+      clearTimeout(t);
+      armed = false;
+      btn.textContent = base;
+      btn.classList.remove('armed');
+    }
+    btn.addEventListener('click', () => {
+      if (canQuit()) { reset(); onQuit(); return; }
+      if (!armed) {
+        armed = true;
+        btn.textContent = '정말 그만할까요?';
+        btn.classList.add('armed');
+        clearTimeout(t);
+        t = setTimeout(reset, 2600);
+      } else {
+        reset();
+        onQuit();
+      }
+    });
+  }
+
+  function initGameUi() {
+    const stageList = document.getElementById('stageList');
+    DIFF_STAGES.forEach((stage, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-card';
+      btn.innerHTML = `<span class="sc-emoji">${stage.emoji}</span><span class="sc-text"><span class="sc-title">${stage.title}</span><span class="sc-sub">다른 곳 5군데 · ${stage.teaser}</span></span><span class="sc-ticket">🎟️ 1장</span>`;
+      btn.addEventListener('click', () => startDiffRound(idx));
+      stageList.appendChild(btn);
+    });
+
+    ['diffPicA', 'diffPicB'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', onDiffPictureClick);
+    });
+
+    document.getElementById('openDiffBtn').addEventListener('click', () => {
+      if (getTicketBalance() < 1) { showToast(TICKET_LOCK_MSG); return; }
+      showGameScreen('diffStageSelect');
+      refreshTicketDisplays();
+    });
+    document.getElementById('diffStageBack').addEventListener('click', openGameMenu);
+    document.getElementById('startMemoryBtn').addEventListener('click', startMemoryRound);
+    document.getElementById('diffHintBtn').addEventListener('click', useDiffHint);
+    document.getElementById('diffAgainBtn').addEventListener('click', () => {
+      if (diffState.stageIdx >= 0) startDiffRound(diffState.stageIdx);
+    });
+    document.getElementById('diffDoneBtn').addEventListener('click', openGameMenu);
+    document.getElementById('memAgainBtn').addEventListener('click', startMemoryRound);
+    document.getElementById('memDoneBtn').addEventListener('click', openGameMenu);
+
+    armQuitButton(document.getElementById('diffQuitBtn'), () => diffState.cleared, () => {
+      if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+      diffState.stageIdx = -1;
+      openGameMenu();
+      showToast('다음에 또 도전해요! 😎');
+    });
+    armQuitButton(document.getElementById('memQuitBtn'), () => memState.cleared, () => {
+      memState.round++;
+      memState.locked = true;
+      openGameMenu();
+      showToast('다음에 또 도전해요! 😎');
+    });
+
+    refreshTicketDisplays();
+  }
+
   // === Navigation Tabs ===
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
       document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${target}`));
+      if (target === 'game') openGameMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 
@@ -1687,6 +2971,7 @@
   renderQuests();
   renderRewards();
   updateTimerUI();
+  initGameUi();
 
   // === PWA 서비스 워커 (GitHub Pages 웹 버전) ===
   if ('serviceWorker' in navigator) {
