@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>mobile preview (temporary check)</title>
+<style>
+  html,body{margin:0;background:#c9d6e8;min-height:100%;}
+  .wrap{display:flex;justify-content:center;padding:12px;}
+  #phone{width:390px;height:844px;border:0;border-radius:26px;box-shadow:0 0 0 8px #16202e,0 18px 40px rgba(0,0,0,.35);background:#E8F4FF;}
+</style>
+</head>
+<body>
+<script>
+// 임시 점검용: 하네스를 열 때마다 새 사용자 상태로 시작하도록 저장값을 비움
+try { localStorage.clear(); } catch (e) {}
+</script>
+<div class="wrap"><iframe id="phone" src="./index.html?check=1" title="mobile preview"></iframe></div>
+</body>
+</html>
