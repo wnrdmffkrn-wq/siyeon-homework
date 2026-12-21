@@ -149,7 +149,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     position: relative;
     z-index: 1;
   }
@@ -167,7 +167,7 @@
 
   .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(24px, 7.4vw, 30px);
+    font-size: clamp(20px, 6.1vw, 30px);
     line-height: 1.1;
     margin: 0;
     letter-spacing: -0.01em;
@@ -180,6 +180,39 @@
     align-items: flex-end;
     gap: 6px;
     flex-shrink: 0;
+  }
+
+  .hero-gear {
+    align-self: flex-start;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 3px 0 rgba(21, 88, 201, 0.28);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+
+  .hero-gear:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(21, 88, 201, 0.28);
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .hero-gear:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 2px;
   }
 
   .star-pill,
@@ -1567,6 +1600,125 @@
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.07); }
   }
+  /* ===== 이름 설정 (⚙️) 모달 ===== */
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  .name-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(15, 26, 46, 0.5);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .name-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-bottom: none;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 34px rgba(15, 26, 46, 0.28);
+    animation: sheetUp 0.24s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
+
+  @keyframes sheetUp {
+    0% { transform: translateY(26px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @media (min-width: 600px) {
+    .name-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .name-sheet {
+      border-bottom: 2px solid var(--line);
+      border-radius: 26px;
+      padding-bottom: 18px;
+    }
+  }
+
+  .name-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .name-sheet-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .name-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .name-close:active {
+    transform: translateY(1px);
+  }
+
+  .name-help {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .name-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+    background: var(--primary-soft);
+  }
+
+  .name-preview-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+
+  .name-preview strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .name-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
 </style>
 </head>
 <body>
@@ -1579,7 +1731,7 @@
     <div class="hero-top">
       <div class="hero-title-group">
         <p class="hero-date" id="todayLabel">오늘의 미션</p>
-        <h1 class="hero-title">오늘의 숙제 퀘스트</h1>
+        <h1 class="hero-title" id="heroTitle">오늘의 숙제 퀘스트</h1>
       </div>
       <div class="hero-pills">
         <div class="star-pill" aria-label="모은 별">
@@ -1591,6 +1743,7 @@
           <span class="num" id="ticketBalance">0</span>
         </div>
       </div>
+      <button type="button" class="hero-gear" id="heroGearBtn" aria-label="이름 설정" title="이름 설정">⚙️</button>
     </div>
 
     <div class="level-row">
@@ -1612,7 +1765,7 @@
     <div class="clear-banner" id="clearBanner">
       <div class="clear-text">
         <h2>오늘 미션 올클리어!</h2>
-        <p>오늘의 숙제 퀘스트 정말 멋져요! 별을 모두 모았어요 🎉</p>
+        <p id="clearBannerText">오늘의 숙제 퀘스트 정말 멋져요! 별을 모두 모았어요 🎉</p>
       </div>
       <div class="clear-stamp">참 잘<br>했어요!</div>
     </div>
@@ -1838,6 +1991,29 @@
     <button type="button" class="nav-btn" data-tab="game"><span class="nav-ico">🎮</span><span>게임</span></button>
   </div>
 </nav>
+
+<!-- 이름 설정 모달 -->
+<div class="name-backdrop" id="nameModal" hidden>
+  <div class="name-sheet" role="dialog" aria-modal="true" aria-labelledby="nameSheetTitle">
+    <div class="name-sheet-head">
+      <h2 id="nameSheetTitle">⚙️ 이름 설정</h2>
+      <button type="button" class="name-close" id="nameCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <p class="name-help">누구의 숙제 보드인지 이름을 적어 주세요. 비워 두고 저장하면 기본 이름으로 돌아가요.</p>
+    <div class="field">
+      <label for="childNameInput">아이 이름 / 별명</label>
+      <input id="childNameInput" type="text" placeholder="예: 민준이, 지우, 우리 아이" maxlength="10" autocomplete="off" enterkeyhint="done">
+    </div>
+    <div class="name-preview" aria-live="polite">
+      <span class="name-preview-label">미리 보기</span>
+      <strong id="namePreviewTitle">오늘의 숙제 퀘스트</strong>
+    </div>
+    <div class="name-actions">
+      <button type="button" class="btn-cancel" id="nameResetBtn">기본값으로</button>
+      <button type="button" class="btn-save" id="nameSaveBtn">저장</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -2133,7 +2309,7 @@
         if (justCleared) {
           setTimeout(() => {
             burstConfetti();
-            showToast('오늘 숙제 올클리어! 참 잘했어요! 🎉');
+            showToast(clearToastText());
           }, 180);
         }
         renderQuests();
@@ -2955,6 +3131,82 @@
     refreshTicketDisplays();
   }
 
+  // === 이름 설정 (아이 이름 / 별명) ===
+  const CHILD_NAME_KEY = 'quest_child_name';
+  const DEFAULT_APP_TITLE = '오늘의 숙제 퀘스트';
+  const DEFAULT_CLEAR_TEXT = '오늘의 숙제 퀘스트 정말 멋져요! 별을 모두 모았어요 🎉';
+
+  function cleanChildName(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 10);
+  }
+  function getChildName() {
+    return cleanChildName(lsGet(CHILD_NAME_KEY, ''));
+  }
+  function displayTitleFor(name) {
+    const n = cleanChildName(name);
+    return n ? `${n} 숙제 퀘스트` : DEFAULT_APP_TITLE;
+  }
+  function clearTextFor(name) {
+    const n = cleanChildName(name);
+    return n ? `${n} 정말 멋져요! 오늘 별을 모두 모았어요 🎉` : DEFAULT_CLEAR_TEXT;
+  }
+  function clearToastText() {
+    const n = getChildName();
+    return n ? `${n}, 오늘 숙제 올클리어! 참 잘했어요! 🎉` : '오늘 숙제 올클리어! 참 잘했어요! 🎉';
+  }
+  function applyChildName(name) {
+    const n = cleanChildName(name);
+    const title = displayTitleFor(n);
+    document.getElementById('heroTitle').textContent = title;
+    document.title = title;
+    document.getElementById('clearBannerText').textContent = clearTextFor(n);
+  }
+
+  const nameModal = document.getElementById('nameModal');
+  const childNameInput = document.getElementById('childNameInput');
+  const namePreviewTitle = document.getElementById('namePreviewTitle');
+
+  function openNameModal() {
+    childNameInput.value = getChildName();
+    namePreviewTitle.textContent = displayTitleFor(childNameInput.value);
+    nameModal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(() => { try { childNameInput.focus({ preventScroll: true }); } catch {} }, 40);
+  }
+  function closeNameModal() {
+    if (nameModal.hidden) return;
+    nameModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function saveChildName() {
+    const name = cleanChildName(childNameInput.value);
+    if (name) lsSet(CHILD_NAME_KEY, name);
+    else lsDel(CHILD_NAME_KEY);
+    applyChildName(name);
+    closeNameModal();
+    showToast(name ? `${displayTitleFor(name)}로 저장했어요!` : '기본 이름으로 저장했어요!');
+  }
+  function resetChildName() {
+    lsDel(CHILD_NAME_KEY);
+    applyChildName('');
+    closeNameModal();
+    showToast('기본 이름으로 되돌렸어요!');
+  }
+  document.getElementById('heroGearBtn').addEventListener('click', openNameModal);
+  document.getElementById('nameCloseBtn').addEventListener('click', closeNameModal);
+  document.getElementById('nameSaveBtn').addEventListener('click', saveChildName);
+  document.getElementById('nameResetBtn').addEventListener('click', resetChildName);
+  nameModal.addEventListener('click', (e) => { if (e.target === nameModal) closeNameModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !nameModal.hidden) closeNameModal();
+  });
+  childNameInput.addEventListener('input', () => {
+    namePreviewTitle.textContent = displayTitleFor(childNameInput.value);
+  });
+  childNameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveChildName(); }
+  });
+
   // === Navigation Tabs ===
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2967,6 +3219,7 @@
   });
 
   // === Init ===
+  applyChildName(getChildName());
   renderDate();
   renderQuests();
   renderRewards();
