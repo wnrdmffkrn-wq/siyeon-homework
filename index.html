@@ -1692,6 +1692,8 @@
     font-weight: 600;
     line-height: 1.45;
     color: var(--ink-muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .name-preview {
@@ -2005,7 +2007,7 @@
       <h2 id="nameSheetTitle">⚙️ 이름 설정</h2>
       <button type="button" class="name-close" id="nameCloseBtn" aria-label="닫기">✕</button>
     </div>
-    <p class="name-help">누구의 숙제 보드인지 이름을 적어 주세요. 비워 두고 저장하면 기본 이름으로 돌아가요.</p>
+    <p class="name-help">누구의 숙제 보드인지 이름을 적어 주세요. 비워 두면 기본 이름으로 돌아가요.</p>
     <div class="field">
       <label for="childNameInput">아이 이름 / 별명</label>
       <input id="childNameInput" type="text" placeholder="예: 민준이, 지우, 우리 아이" maxlength="10" autocomplete="off" enterkeyhint="done">
